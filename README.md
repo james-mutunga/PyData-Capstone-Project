@@ -55,6 +55,7 @@ The real answer depends on where you live: if you have good Airtel signal, Airte
 ## How to run this
 
 1. Install the required libraries: `pip install -r requirements.txt`
+   - For the notebook, also install Jupyter: `pip install jupyter`
 2. Open the notebook: `jupyter notebook Data-bundles.ipynb`
 3. Run all cells: `Cell → Run All`
 4. Or run the app: `streamlit run app.py`

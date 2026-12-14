@@ -12,8 +12,21 @@ import numpy as np
 import geopandas as gpd
 import matplotlib.pyplot as plt
 
-st.set_page_config(page_title="Safaricom vs Airtel", layout="wide")
-st.title("Safaricom vs Airtel: Which gives better value for mobile data?")
+# --- Chart style: match the dark theme ---
+plt.rcParams.update({
+    "figure.facecolor": "none",       # transparent, so the app's dark background shows through
+    "axes.facecolor": "none",
+    "text.color": "#E6E8EB",          # titles and bar labels
+    "axes.labelcolor": "#E6E8EB",     # axis labels
+    "xtick.color": "#E6E8EB",         # tick labels
+    "ytick.color": "#E6E8EB",
+    "axes.edgecolor": "#8B95A5",      # chart borders (spines)
+    "legend.facecolor": "#1C2230",    # legend box
+    "legend.edgecolor": "#8B95A5",
+})
+
+st.set_page_config(page_title="Safaricom vs Airtel", page_icon="📶", layout="wide")
+st.title("📶 Safaricom vs Airtel: Which gives better value for mobile data?")
 
 # --- The bundles dataset ---
 bundles = pd.DataFrame([
@@ -79,8 +92,144 @@ def load_coverage():
 
     return coverage, county_col
 
+# ---------------------------------------------------------------
+# KPI row — headline numbers, shown above the tabs
+# ---------------------------------------------------------------
+coverage, county_col = load_coverage()   # cached, so the Coverage tab reuses this
+
+cheapest_overall = bundles.loc[bundles["price_per_gb"].idxmin()]
+avg_per_gb = bundles.groupby("provider")["price_per_gb"].mean()
+total_towers = coverage[["Safaricom", "Airtel"]].sum()
+saf_leads = (coverage["Safaricom"] > coverage["Airtel"]).sum()
+
+with st.container(horizontal=True):
+    st.metric("Cheapest price per GB", f"KES {cheapest_overall['price_per_gb']:.2f}",
+              border=True,
+              help=f"{cheapest_overall['provider']}: {cheapest_overall['bundle_name']}")
+    st.metric("Average price per GB",
+              f"Saf {avg_per_gb['Safaricom']:.0f} · Airtel {avg_per_gb['Airtel']:.0f}",
+              border=True, help="Average KES per GB across the 16 bundles compared")
+    st.metric("4G towers found",
+              f"Saf {total_towers['Safaricom']:,} · Airtel {total_towers['Airtel']:,}",
+              border=True, help="LTE towers from OpenCelliD, matched to Kenya's 47 counties")
+    st.metric("Counties where Safaricom has more towers",
+              f"{saf_leads} of {len(coverage)}", border=True)
+
 # --- Tabs ---
-tab1, tab2, tab3, tab4 = st.tabs(["Price per GB", "Cost for a real person", "Coverage", "Context"])
+tab_intro, tab_process, tab1, tab2, tab3, tab4, tab_conclusion = st.tabs(
+    ["Intro", "Process & data", "Price per GB", "Cost for a real person", "Coverage", "Context",
+     "Conclusion"])
+
+# ---------------------------------------------------------------
+# Intro tab — problem, objectives, who it's for
+# ---------------------------------------------------------------
+with tab_intro:
+    st.info("**Problem statement:** Mobile data is a daily expense for most Kenyans. Safaricom and "
+            "Airtel both advertise bigger bundles for the same price, so it's hard to tell which one "
+            "actually gives better value.")
+    st.markdown("""
+This project compares their daily, weekly and monthly bundles by **price per GB** and
+**4G coverage**, so people can pick the network that suits them.
+    """)
+
+    st.header("My objectives")
+    st.markdown("""
+I answer the question in three parts:
+
+1. **At each price, which network gives more data?**
+2. **For a real person, which network costs less per month?**
+3. **Which network has better 4G coverage where people live?**
+    """)
+
+    st.header("Who is this for?")
+    st.write("Two Kenyans who depend on mobile data every day because they have no WiFi. "
+             "Both have an Airtel SIM and a Safaricom SIM, so they can choose either network.")
+    col1, col2 = st.columns(2, border=True)
+    with col1:
+        st.subheader("The remote worker")
+        st.markdown("A heavier user, about **59 GB a month**. Works from a phone or hotspot, upcountry.")
+    with col2:
+        st.subheader("The online student")
+        st.markdown("A lighter user, about **23 GB a month**. Learns online, also upcountry.")
+
+    st.markdown("""
+**How they benefit:**
+
+- **Money saved:** a remote worker or student can save up to KES 1,000 a month by choosing the right network and bundle.
+- **Better decisions:** the app lets each person enter their own data need and see the cheapest option, instead of trusting adverts.
+- **Fair choice:** the goal isn't to crown a winner, but to show the facts so people can choose what fits where they live.
+    """)
+
+    st.header("What I compared, and what I didn't")
+    col1, col2 = st.columns(2, border=True)
+    with col1:
+        st.markdown("**Compared**\n\n- Price (per GB, and per month)\n- 4G coverage (towers per county)")
+    with col2:
+        st.markdown("**Not compared**\n\n- Speed\n- Reliability\n- Customer experience")
+
+# ---------------------------------------------------------------
+# Process & data tab — sources, the bundles, method, tools, limits
+# ---------------------------------------------------------------
+with tab_process:
+    st.header("How I built this project")
+    st.markdown("To answer the three questions, I followed **four steps**:")
+
+    steps = [
+        ("01 · Collect", "I checked bundle prices on `*544#` for both networks (11 October 2026) "
+                         "and picked **16 bundles** that share a price."),
+        ("02 · Calculate", "With **pandas** and **NumPy**, I worked out the price per GB and the "
+                           "cheapest way to cover 30 days."),
+        ("03 · Map", "With **GeoPandas**, I matched **OpenCelliD** 4G towers to Kenya's 47 counties "
+                     "and counted towers per 1,000 km²."),
+        ("04 · Build", "I did the full analysis in a **Jupyter** notebook, with **Matplotlib** charts, "
+                       "then built this **Streamlit** app."),
+    ]
+    for column, (title, text) in zip(st.columns(4), steps):
+        with column:
+            with st.container(border=True, height="stretch"):
+                st.markdown(f"**{title}**")
+                st.markdown(text)
+
+    st.header("The data")
+    st.subheader("Data sources")
+    st.markdown("""
+| Data | Source |
+|------|--------|
+| **Bundle prices** | USSD code `*544#` for both networks, as of 11 October 2026 |
+| **County boundaries** | Kenya county shapefile (47 counties) |
+| **4G tower locations** | OpenCelliD (opencellid.org), Kenya file (country code 639) |
+| **Context data** | Communications Authority of Kenya, Q2 2025/26 Sector Statistics Report (December 2025) |
+    """)
+
+    st.subheader("The bundles")
+    st.write("16 bundles, 8 per network. I chose bundles that share a price (e.g. both KES 250 "
+             "weekly bundles) so the comparison is fair. I left out one-off promotional bundles.")
+    st.dataframe(bundles[["provider", "bundle_name", "price_kes", "data_gb", "validity"]],
+                 hide_index=True, width="stretch")
+
+    st.header("My measures")
+    st.markdown("""
+I use **four main measures**, then look at coverage separately, because a cheap bundle is
+useless without signal.
+
+| # | Measure | Question it answers | How I calculate it |
+|---|---------|---------------------|--------------------|
+| 1 | **Price per GB** | How much does each GB cost? | Price in KES ÷ data in GB |
+| 2 | **Head-to-head** | At the same price, who gives more? | Airtel's GB ÷ Safaricom's GB − 1 |
+| 3 | **Cost to cover the month** | What's the cheapest way to cover 30 days? | Bundles needed to cover both 30 days and the data need |
+| 4 | **Price per GB actually used** | What if you don't use all the data? | Total cost ÷ GB needed |
+| + | **Coverage** | Where does each network have 4G towers? | LTE towers per county, per 1,000 km² |
+    """)
+    st.caption("This app shows measures 1 and 3, and coverage. The full analysis of all four "
+               "is in the notebook.")
+
+    st.header("Limits")
+    st.markdown("""
+- 16 bundles, one day's prices, 4G only
+- Usage needs are estimates, not measurements
+- Counties with no towers found are probably data gaps, not places without signal
+- Not everyone has a 4G smartphone (see the **Context** tab)
+    """)
 
 # ---------------------------------------------------------------
 # Tab 1 — Price per GB
@@ -88,8 +237,28 @@ tab1, tab2, tab3, tab4 = st.tabs(["Price per GB", "Cost for a real person", "Cov
 with tab1:
     st.header("Price per GB")
     st.write("How much does each GB cost? Lower is better.")
+    st.caption("How I calculate it: price in KES ÷ data in GB. Source: `*544#`, 11 October 2026.")
 
-    validity_choice = st.selectbox("Choose a validity:", ["daily", "weekly", "monthly"])
+    findings = [
+        ("1. Airtel is cheaper in every tier",
+         "Airtel costs less per GB in **all 8** price tiers: daily, weekly and monthly."),
+        ("2. The gap is widest on small bundles",
+         "Daily KES 99: **KES 66.00/GB** on Safaricom vs **KES 41.25/GB** on Airtel. "
+         "The gap is narrowest on the KES 500 weekly and KES 2,000 monthly bundles."),
+        ("3. Same price, more data",
+         "At the same price, Airtel gives **9–60% more data**. "
+         "Biggest: daily KES 99 (2.4 GB vs 1.5 GB). Smallest: weekly KES 500 (12 GB vs 11 GB)."),
+    ]
+    for column, (title, text) in zip(st.columns(3), findings):
+        with column:
+            with st.container(border=True, height="stretch"):
+                st.markdown(f"**{title}**")
+                st.markdown(text)
+
+    st.subheader("Compare the bundles")
+
+    validity_choice = st.selectbox("Choose a validity:", ["daily", "weekly", "monthly"],
+                                    filter_mode=None)
     filtered = (bundles[bundles["validity"] == validity_choice]
                 .sort_values("price_per_gb").reset_index(drop=True))
 
@@ -107,7 +276,7 @@ with tab1:
     with col2:
         st.write("**Full table**")
         st.dataframe(filtered[["provider", "bundle_name", "price_kes", "data_gb", "price_per_gb"]],
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
 
     cheapest = filtered.iloc[0]
     st.success(f"Cheapest: **{cheapest['provider']} — {cheapest['bundle_name']}** "
@@ -120,6 +289,28 @@ with tab2:
     st.header("Cost for a real person")
     st.write("Move the slider to your monthly data need. The app works out "
              "the cheapest way each network can cover 30 days for that need.")
+    st.caption("How I calculate it: for each bundle, how many you'd need to buy to cover both "
+               "30 days and your data need. Usage needs are estimates, not measurements.")
+
+    findings = [
+        ("1. Airtel is cheaper for both people",
+         "**Remote worker (59 GB):** KES 3,000 vs KES 2,500, Airtel saves **KES 500 (17%)**.\n\n"
+         "**Online student (23 GB):** KES 2,000 vs KES 1,000, Airtel saves **KES 1,000 (50%)**."),
+        ("2. Why the student saves more",
+         "Safaricom's cheapest monthly bundle that covers 23 GB is **45 GB**, nearly double what "
+         "they need. Airtel's **25 GB** bundle is a much closer fit, so less money is wasted."),
+        ("3. Paying for data you don't use",
+         "On Safaricom, the student pays **KES 86.96 per GB actually used**, vs **KES 43.48** "
+         "on Airtel, because almost half the data goes unused."),
+    ]
+    for column, (title, text) in zip(st.columns(3), findings):
+        with column:
+            with st.container(border=True, height="stretch"):
+                st.markdown(f"**{title}**")
+                st.markdown(text)
+
+    st.subheader("Try your own data need")
+    st.caption("Tip: 59 GB is the remote worker, 23 GB is the online student.")
 
     need_gb = st.slider("Your monthly data need (GB):", min_value=5, max_value=90, value=59, step=1)
 
@@ -192,6 +383,26 @@ with tab2:
 # ---------------------------------------------------------------
 with tab3:
     st.header("Coverage: where does each network have 4G towers?")
+    st.write("Price is only half of value for money. A cheap bundle is no use if there is no signal.")
+    st.caption("How I calculate it: 4G (LTE) towers from OpenCelliD, matched to each county with a "
+               "spatial join, then divided by county area (equal-area projection) for towers per 1,000 km².")
+
+    findings = [
+        ("1. Safaricom reaches more counties",
+         "Safaricom has 4G towers in **34 of 47 counties**. Airtel has them in **25**."),
+        ("2. Safaricom has more towers almost everywhere",
+         "Safaricom has more towers in **32 counties**. Airtel has more in only **2**."),
+        ("3. Some gaps are in the data",
+         "**13 counties** have no towers found for either network. These are probably gaps in "
+         "the data, not places without signal."),
+    ]
+    for column, (title, text) in zip(st.columns(3), findings):
+        with column:
+            with st.container(border=True, height="stretch"):
+                st.markdown(f"**{title}**")
+                st.markdown(text)
+
+    st.subheader("The maps")
     st.write("Darker means more towers per 1,000 km². Green is Safaricom, red is Airtel.")
 
     coverage, county_col = load_coverage()
@@ -212,7 +423,8 @@ with tab3:
 
     st.subheader("Look up a county")
     county_choice = st.selectbox("Pick a county:",
-                                 sorted(coverage[county_col].unique()))
+                                 sorted(coverage[county_col].unique()),
+                                 filter_mode=None)
     row = coverage[coverage[county_col] == county_choice].iloc[0]
 
     col1, col2, col3 = st.columns(3)
@@ -328,3 +540,36 @@ For everyone else, the picture is more complicated:
 So when I say "Airtel gives more data per shilling," that's true for the bundles I compared and
 the users I assumed. It isn't automatically true for every Kenyan.
     """)
+
+# ---------------------------------------------------------------
+# Conclusion tab — what does this tell us?
+# ---------------------------------------------------------------
+with tab_conclusion:
+    st.header("So, what does this tell us?")
+    st.markdown("### Airtel wins on price. Safaricom wins on coverage.")
+
+    col1, col2 = st.columns(2)
+    with col1:
+        with st.container(border=True):
+            st.markdown("**1. Price per GB: Airtel is cheaper in every tier**")
+            st.markdown("Airtel gives **9–60% more data** at the same price.")
+    with col2:
+        with st.container(border=True):
+            st.markdown("**2. Cost for a real person: Airtel saves money every month**")
+            st.markdown("Airtel costs **KES 500–1,000 less** per month to cover a real person's needs.")
+    col3, col4 = st.columns(2)
+    with col3:
+        with st.container(border=True):
+            st.markdown("**3. Coverage: Safaricom reaches more of Kenya**")
+            st.markdown("4G towers in **34 of 47 counties**, compared to Airtel's **25**. "
+                        "More towers in **32 counties**, compared to Airtel's **2**.")
+    with col4:
+        with st.container(border=True):
+            st.markdown("**4. Context: not everyone fits this picture**")
+            st.markdown("Feature phone users, 2G/3G users and people in underserved counties "
+                        "may not get the same value from these bundles.")
+
+    st.info("**The real answer: it depends on where you live and who you are.**\n\n"
+            "- If you have good Airtel signal and a 4G smartphone, Airtel gives you better value.\n"
+            "- If you live in a county where Airtel is weak, Safaricom's higher prices buy you coverage.\n"
+            "- If you're on a feature phone or an older network, neither of these bundles may fit your needs.")
