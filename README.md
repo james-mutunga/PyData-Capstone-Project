@@ -2,6 +2,8 @@
 
 A data analysis project comparing mobile data bundles from Safaricom and Airtel in Kenya. The goal is to find out which network offers better value for money, across daily, weekly, and monthly bundles.
 
+🔗 **Live app:** https://safaricom-vs-airtel.streamlit.app/
+
 ## The question
 
 Which network gives better value for mobile data?
@@ -15,6 +17,7 @@ I answer this in three parts:
 ## What's in this project
 
 - **`Data-bundles.ipynb`** — the full analysis notebook
+- **`app.py`** — the interactive Streamlit app (live link above)
 - **`requirements.txt`** — the Python libraries needed to run it
 - **`Data/kenyan-counties/`** — the shapefile and tower data used in the coverage section
 
@@ -54,6 +57,7 @@ The real answer depends on where you live: if you have good Airtel signal, Airte
 1. Install the required libraries: `pip install -r requirements.txt`
 2. Open the notebook: `jupyter notebook Data-bundles.ipynb`
 3. Run all cells: `Cell → Run All`
+4. Or run the app: `streamlit run app.py`
 
 ## Author
 
