@@ -121,7 +121,7 @@ with tab2:
     st.write("Move the slider to your monthly data need. The app works out "
              "the cheapest way each network can cover 30 days for that need.")
 
-    need_gb = st.slider("Your monthly data need (GB):", min_value=5, max_value=100, value=59, step=1)
+    need_gb = st.slider("Your monthly data need (GB):", min_value=5, max_value=90, value=59, step=1)
 
     def cost_to_cover(need):
         df = bundles.copy()
