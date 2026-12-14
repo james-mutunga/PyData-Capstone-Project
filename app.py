@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------
 # Safaricom vs Airtel — Streamlit app
-# Tab 1: Price per GB
-# Tab 2: Cost for a real person (with slider)
+# Tab 1: Price per GB + head-to-head (measures 1 and 2)
+# Tab 2: Cost for a real person + price per GB used (measures 3 and 4)
 # Tab 3: Coverage
 # Tab 4: Context
 # ---------------------------------------------------------------
@@ -212,16 +212,16 @@ with tab_process:
 I use **four main measures**, then look at coverage separately, because a cheap bundle is
 useless without signal.
 
-| # | Measure | Question it answers | How I calculate it |
-|---|---------|---------------------|--------------------|
-| 1 | **Price per GB** | How much does each GB cost? | Price in KES ÷ data in GB |
-| 2 | **Head-to-head** | At the same price, who gives more? | Airtel's GB ÷ Safaricom's GB − 1 |
-| 3 | **Cost to cover the month** | What's the cheapest way to cover 30 days? | Bundles needed to cover both 30 days and the data need |
-| 4 | **Price per GB actually used** | What if you don't use all the data? | Total cost ÷ GB needed |
-| + | **Coverage** | Where does each network have 4G towers? | LTE towers per county, per 1,000 km² |
+| # | Measure | Question it answers | How I calculate it | Where in the app |
+|---|---------|---------------------|--------------------|------------------|
+| 1 | **Price per GB** | How much does each GB cost? | Price in KES ÷ data in GB | Price per GB tab |
+| 2 | **Head-to-head** | At the same price, who gives more? | Airtel's GB ÷ Safaricom's GB − 1 | Price per GB tab |
+| 3 | **Cost to cover the month** | What's the cheapest way to cover 30 days? | Bundles needed to cover both 30 days and the data need | Cost for a real person tab |
+| 4 | **Price per GB actually used** | What if you don't use all the data? | Total cost ÷ GB needed | Cost for a real person tab |
+| + | **Coverage** | Where does each network have 4G towers? | LTE towers per county, per 1,000 km² | Coverage tab |
     """)
-    st.caption("This app shows measures 1 and 3, and coverage. The full analysis of all four "
-               "is in the notebook.")
+    st.caption("All four measures and coverage are in this app. The notebook has the full "
+               "working behind each one.")
 
     st.header("Limits")
     st.markdown("""
@@ -281,6 +281,43 @@ with tab1:
     cheapest = filtered.iloc[0]
     st.success(f"Cheapest: **{cheapest['provider']} — {cheapest['bundle_name']}** "
                f"at **KES {cheapest['price_per_gb']} per GB**.")
+
+    # --- Measure 2: Head-to-head ---
+    st.subheader("Head-to-head: at the same price, who gives more?")
+    st.caption("How I calculate it: Airtel's GB ÷ Safaricom's GB − 1. "
+               "Airtel's KES 100 weekly bundle is treated as the same tier as Safaricom's KES 99.")
+
+    tiers = bundles.copy()
+    tiers["price_tier"] = tiers["price_kes"].replace(100, 99)
+    h2h = (tiers[tiers["validity"] == validity_choice]
+           .pivot_table(index="price_tier", columns="provider", values="data_gb")
+           [["Safaricom", "Airtel"]])
+    h2h["Airtel extra (%)"] = ((h2h["Airtel"] / h2h["Safaricom"] - 1) * 100).round(1)
+
+    col1, col2 = st.columns([2, 1])
+    with col1:
+        fig, ax = plt.subplots(figsize=(8, 4))
+        x = np.arange(len(h2h))
+        ax.bar(x - 0.2, h2h["Safaricom"], width=0.4, color="green", label="Safaricom")
+        ax.bar(x + 0.2, h2h["Airtel"], width=0.4, color="red", label="Airtel")
+        ax.set_xticks(x, [f"KES {p:,.0f}" for p in h2h.index])
+        ax.set_ylabel("Data you get (GB)")
+        ax.set_title(f"{validity_choice.title()} bundles — data at the same price")
+        ax.legend()
+        st.pyplot(fig)
+
+    with col2:
+        st.write("**Same price, side by side**")
+        table = h2h.reset_index().rename(columns={"price_tier": "Price (KES)",
+                                                  "Safaricom": "Safaricom (GB)",
+                                                  "Airtel": "Airtel (GB)"})
+        st.dataframe(table, hide_index=True, width="stretch")
+
+    st.info(f"For {validity_choice} bundles, Airtel gives **{h2h['Airtel extra (%)'].min():g}–"
+            f"{h2h['Airtel extra (%)'].max():g}% more data** at the same price."
+            if len(h2h) > 1 else
+            f"For {validity_choice} bundles, Airtel gives **{h2h['Airtel extra (%)'].iloc[0]:g}% "
+            f"more data** at the same price.")
 
 # ---------------------------------------------------------------
 # Tab 2 — Cost for a real person
@@ -375,8 +412,25 @@ with tab2:
     gap = best.loc["Safaricom", "total_cost"] - best.loc["Airtel", "total_cost"]
     if gap > 0:
         st.success(f"Airtel is cheaper by **KES {gap:,.0f}** for {need_gb} GB a month.")
+    elif gap < 0:
+        st.success(f"Safaricom is cheaper by **KES {-gap:,.0f}** for {need_gb} GB a month.")
     else:
         st.info("Both networks cost the same for this need.")
+
+    # --- Measure 4: Price per GB actually used ---
+    st.subheader("Price per GB actually used")
+    st.caption("How I calculate it: total cost ÷ the GB you need. Bundles often give more than "
+               "you need, so the price per GB you actually use is higher than the advertised one.")
+
+    col1, col2 = st.columns(2)
+    for column, provider in zip([col1, col2], ["Safaricom", "Airtel"]):
+        cost = best.loc[provider, "total_cost"]
+        bought = best.loc[provider, "total_gb"]
+        with column:
+            st.metric(f"{provider}: per GB used", f"KES {cost / need_gb:,.2f}",
+                      f"KES {cost / bought:,.2f} per GB bought", delta_color="off")
+            st.caption(f"Buys {bought:.0f} GB, uses {need_gb} GB "
+                       f"({max(bought - need_gb, 0):.0f} GB unused)")
 
 # ---------------------------------------------------------------
 # Tab 3 — Coverage
