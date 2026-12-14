@@ -1,0 +1,58 @@
+provider,menu,price_kes,data_mb,validity_hours,type,extras,conditions,date_captured,source
+Safaricom,Main menu,20,400,1,data,,,2026-12-14,*544#
+Safaricom,Main menu,50,400,,data,Free YouTube,validity not shown,2026-12-14,*544#
+Safaricom,Daily,5,10,24,data,7 SMS,,2026-12-14,*544#
+Safaricom,Daily,10,60,24,data,15 SMS,,2026-12-14,*544#
+Safaricom,Daily,20,250,24,data,30 SMS + BAZE,,2026-12-14,*544#
+Safaricom,Daily,50,750,24,data,40 SMS + BAZE,,2026-12-14,*544#
+Safaricom,Daily,99,1536,24,data,40 SMS + BAZE,,2026-12-14,*544#
+Safaricom,Weekly,50,400,168,data,,,2026-12-14,*544#
+Safaricom,Weekly,99,1126,168,data,Free YouTube,,2026-12-14,*544#
+Safaricom,Weekly,250,3277,168,data,Free YouTube,,2026-12-14,*544#
+Safaricom,Weekly,300,2048,168,combo,140 mins + 30 SMS,,2026-12-14,*544#
+Safaricom,Weekly,500,4096,168,combo,220 mins + 50 SMS,,2026-12-14,*544#
+Safaricom,Weekly,500,11264,168,data,Free YouTube,,2026-12-14,*544#
+Safaricom,Weekly,999,25600,168,data,Free YouTube,,2026-12-14,*544#
+Safaricom,Monthly,1000,8192,720,combo,400 mins + 100 SMS,,2026-12-14,*544#
+Safaricom,Monthly Data Plans,250,2560,720,data,,,2026-12-14,*544#
+Safaricom,Monthly Data Plans,500,7168,720,data,WhatsApp,,2026-12-14,*544#
+Safaricom,Monthly Data Plans,1000,21504,720,data,WhatsApp,,2026-12-14,*544#
+Safaricom,Monthly Data Plans,2000,46080,720,data,WhatsApp,,2026-12-14,*544#
+Safaricom,Monthly Data Plans,3000,76800,720,data,WhatsApp,,2026-12-14,*544#
+Safaricom,Monthly Data Plans,5000,153600,720,data,WhatsApp,,2026-12-14,*544#
+Safaricom,Monthly 5G Plans,3000,66560,720,data,,5G ready,2026-12-14,*544#
+Safaricom,Monthly 5G Plans,5000,102400,720,data,,5G ready,2026-12-14,*544#
+Safaricom,Monthly 5G Plans,10000,204800,720,data,,5G ready,2026-12-14,*544#
+Safaricom,NoExpiry,20,70,,data,WhatsApp,no expiry,2026-12-14,*544#
+Safaricom,NoExpiry,50,175,,data,WhatsApp,no expiry,2026-12-14,*544#
+Safaricom,NoExpiry,100,500,,data,WhatsApp,no expiry,2026-12-14,*544#
+Safaricom,NoExpiry,250,1250,,data,WhatsApp,no expiry,2026-12-14,*544#
+Safaricom,Social - TikTok,10,150,24,social,,TikTok only,2026-12-14,*544#
+Safaricom,Social - TikTok,20,450,24,social,,TikTok only,2026-12-14,*544#
+Safaricom,Social - TikTok,50,1229,24,social,,TikTok only,2026-12-14,*544#
+Safaricom,Social - YouTube,10,150,24,social,,YouTube only,2026-12-14,*544#
+Safaricom,Social - YouTube,20,450,24,social,,YouTube only,2026-12-14,*544#
+Safaricom,Social - YouTube,50,1229,24,social,,YouTube only,2026-12-14,*544#
+Safaricom,Social - Snapchat,10,150,24,social,,Snapchat only,2026-12-14,*544#
+Safaricom,Social - Snapchat,20,450,24,social,,Snapchat only,2026-12-14,*544#
+Safaricom,Social - Snapchat,50,1229,24,social,,Snapchat only,2026-12-14,*544#
+Airtel,Hourly,15,250,1,data,,,2026-12-14,Airtel menu
+Airtel,Daily,10,70,24,data,,,2026-12-14,Airtel menu
+Airtel,Daily,20,300,24,data,WhatsApp,,2026-12-14,Airtel menu
+Airtel,Daily,50,1024,,data,,until midnight,2026-12-14,Airtel menu
+Airtel,Daily,99,2458,24,data,WhatsApp,,2026-12-14,Airtel menu
+Airtel,7 Day,50,500,168,data,WhatsApp,validity not shown (listed under 7 Day),2026-12-14,Airtel menu
+Airtel,7 Day,100,1536,168,data,WhatsApp,,2026-12-14,Airtel menu
+Airtel,7 Day,250,5120,168,data,WhatsApp,,2026-12-14,Airtel menu
+Airtel,7 Day,500,12288,168,data,WhatsApp,,2026-12-14,Airtel menu
+Airtel,30 Day,250,3072,720,data,,,2026-12-14,Airtel menu
+Airtel,30 Day,500,8192,720,data,,,2026-12-14,Airtel menu
+Airtel,30 Day,1000,25600,720,data,,,2026-12-14,Airtel menu
+Airtel,30 Day,2000,56320,720,data,,,2026-12-14,Airtel menu
+Airtel,SMARTA - Daily UnlimiNET,20,100,24,combo,10 mins + 20 SMS,,2026-12-14,Airtel menu
+Airtel,SMARTA - Daily UnlimiNET,50,200,24,combo,25 mins + 100 SMS,,2026-12-14,Airtel menu
+Airtel,SMARTA - Daily UnlimiNET,100,400,24,combo,60 mins + 500 SMS,,2026-12-14,Airtel menu
+Airtel,SMARTA,300,3584,168,combo,100 AllNet mins + 50/day Airtel mins + 250 SMS,price matched by menu order,2026-12-14,Airtel menu
+Airtel,SMARTA,500,7168,168,combo,225 AllNet mins + 50/day Airtel mins + 350 SMS,price matched by menu order,2026-12-14,Airtel menu
+Airtel,SMARTA,1000,22528,720,combo,300 AllNet mins + 700 Airtel mins + 1000 SMS,price matched by menu order,2026-12-14,Airtel menu
+Airtel,SMARTA,1500,32768,720,combo,700 AllNet mins + 1000 Airtel mins + 1000 SMS,price matched by menu order,2026-12-14,Airtel menu
