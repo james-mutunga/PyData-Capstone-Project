@@ -11,7 +11,9 @@
 ## Stage 1: Finish the data
 - [x] 14 Dec USSD screenshots saved in `Data/bundles/screenshots/` (39 menus, cropped to remove personal details)
 - [x] Checked the two unclear bundles (18 Dec): both last **7 days**. Safaricom KES 50 = 400 MB + free 200 MB YouTube until midnight; Airtel KES 50 = 500 MB + WhatsApp. (Safaricom's may be the same bundle as the KES 50 weekly one: check when cleaning.)
-- [ ] Collect MiFi / router prices (device + monthly plans) from the Safaricom and Airtel websites
+- [ ] Collect MiFi prices from the official Safaricom and Airtel websites (no fibre: it rarely reaches rural homes, and we have no data on where it does):
+  - the device price
+  - which data it uses: normal phone bundles (already collected), or its own plans (e.g. unlimited monthly, priced by speed)
 - [ ] Optional: screenshot one menu on my mom's phone to see if her bundles match mine
 
 ## Stage 2: The new notebook, phase by phase (CRISP-DM)
