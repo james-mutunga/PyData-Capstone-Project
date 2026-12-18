@@ -1,7 +1,13 @@
 1. What is the problem you are solving?
 > Businesses or your audience care about problems. Make the problem clear and relatable
 
-Not everyone in Kenya has a fixed internet connection. People who are upcountry, between homes, or travelling rely on mobile data, through their phone or a portable MiFi router. Safaricom and Airtel both promise great value, but value isn't just price. It's also coverage where you are, how reliable the connection is, and what you pay up front. This project compares the options on those factors, so people can pick what fits their situation.
+**Upcountry in Kenya, almost no one has home internet.** Only 0.6% of rural households have a fixed connection, so mobile data *is* how people get online.
+
+**That gets expensive and confusing.** Bundles come in dozens of sizes and lengths. Short ones, like 1-hour bundles, feel cheap but may cost far more per GB. The cheapest network isn't always the one that works where you are. A MiFi router could save money over time, but it costs money up front, and it's not obvious which network to pick.
+
+**This project compares Safaricom and Airtel** (bundles and MiFi) on cost per GB, total cost over a stay (a week, a month, three months) and 4G coverage by county, so people can choose what fits their situation.
+
+*(Rewritten 18 Dec 2026. Earlier version assumed people have home Wi-Fi that fails; research showed most rural homes have no fixed internet at all.)*
 
 2. What tools did you use?
 > Python? GeoPanadas? Google Big Query?
@@ -93,3 +99,8 @@ Not everyone in Kenya has a fixed internet connection. People who are upcountry,
 ### Data collected
 - `Data/bundles/bundles_raw.csv`: 57 bundles (37 Safaricom, 20 Airtel) from the USSD menus on 14 Dec 2026, with screenshots.
 - Some offers may be personalised to my line. Router/MiFi plan prices still to collect from the networks' websites.
+
+### Research for the technical article (18 Dec 2026)
+- **Why this problem matters:** a 2023/24 Kenya Housing Survey (Communications Authority + KNBS) found only **0.6% of rural households** have fixed internet, vs **17.3% urban** and about **7% nationally**. About **25% of rural households** have any internet connection, mostly mobile. Source: [Tech-ish summary](https://tech-ish.com/2025/08/12/only-0-6-of-kenyan-rural-homes-have-fixed-internet), [CA/KNBS report](https://www.ca.go.ke/sites/default/files/2025-08/ICT%20Analytical%20Report%20Based%20on%202023-2024%20Kenya%20Housing%20Survey_0.pdf)
+- **Mobile vs fixed, June 2026:** 64.3 million mobile data subscriptions vs 2.84 million fixed internet subscriptions (Communications Authority). Source: [Business Radar](https://businessradar.co.ke/?p=17350)
+- **My own story:** our upcountry home has Safaricom fibre, but it never really reached the house, so we use a MiFi router. When power or Wi-Fi fails, I buy 1-hour bundles (usually Airtel, to save money). I'm the rare case with fixed internet, and it still wasn't enough.
