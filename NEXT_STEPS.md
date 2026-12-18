@@ -9,7 +9,7 @@
 ---
 
 ## Stage 1: Finish the data
-- [ ] Copy the 14 Dec USSD screenshots from my phone into `Data/bundles/screenshots/` (evidence for `bundles_raw.csv`)
+- [x] 14 Dec USSD screenshots saved in `Data/bundles/screenshots/` (39 menus, cropped to remove personal details)
 - [ ] Check two unclear bundles (press 0 to go back, don't buy anything):
   - Safaricom KES 50 = 400 MB + free YouTube: how long does it last?
   - Airtel KES 50 = 500 MB + WhatsApp (in the 7-day menu): is it really 7 days?
