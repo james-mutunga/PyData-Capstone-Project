@@ -5,4 +5,4 @@ Screenshots of the Safaricom and Airtel USSD data menus, taken on my phone on th
 - `safaricom_*.png`: SIM 1 (Safaricom)
 - `airtel_*.png`: SIM 2 (Airtel)
 
-Each image is cropped to the menu box only, to keep personal details on the phone screen (call log, contact names) out of a public repo. Some screens are navigation menus rather than bundle lists. Offers may be personalised to my lines.
+Some screens are navigation menus rather than bundle lists. Offers may be personalised to my lines.

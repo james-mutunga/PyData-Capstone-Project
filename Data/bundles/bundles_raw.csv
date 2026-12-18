@@ -1,6 +1,6 @@
 provider,menu,price_kes,data_mb,validity_hours,type,extras,conditions,date_captured,source
 Safaricom,Main menu,20,400,1,data,,,2026-12-14,*544#
-Safaricom,Main menu,50,400,,data,Free YouTube,validity not shown,2026-12-14,*544#
+Safaricom,Main menu,50,400,168,data,Free 200 MB YouTube (until midnight),validity confirmed 2026-12-18,2026-12-14,*544#
 Safaricom,Daily,5,10,24,data,7 SMS,,2026-12-14,*544#
 Safaricom,Daily,10,60,24,data,15 SMS,,2026-12-14,*544#
 Safaricom,Daily,20,250,24,data,30 SMS + BAZE,,2026-12-14,*544#
@@ -41,7 +41,7 @@ Airtel,Daily,10,70,24,data,,,2026-12-14,Airtel menu
 Airtel,Daily,20,300,24,data,WhatsApp,,2026-12-14,Airtel menu
 Airtel,Daily,50,1024,,data,,until midnight,2026-12-14,Airtel menu
 Airtel,Daily,99,2458,24,data,WhatsApp,,2026-12-14,Airtel menu
-Airtel,7 Day,50,500,168,data,WhatsApp,validity not shown (listed under 7 Day),2026-12-14,Airtel menu
+Airtel,7 Day,50,500,168,data,WhatsApp,validity confirmed 2026-12-18,2026-12-14,Airtel menu
 Airtel,7 Day,100,1536,168,data,WhatsApp,,2026-12-14,Airtel menu
 Airtel,7 Day,250,5120,168,data,WhatsApp,,2026-12-14,Airtel menu
 Airtel,7 Day,500,12288,168,data,WhatsApp,,2026-12-14,Airtel menu
