@@ -11,9 +11,10 @@
 ## Stage 1: Finish the data
 - [x] 14 Dec USSD screenshots saved in `Data/bundles/screenshots/` (39 menus, cropped to remove personal details)
 - [x] Checked the two unclear bundles (18 Dec): both last **7 days**. Safaricom KES 50 = 400 MB + free 200 MB YouTube until midnight; Airtel KES 50 = 500 MB + WhatsApp. (Safaricom's may be the same bundle as the KES 50 weekly one: check when cleaning.)
-- [ ] Collect MiFi prices from the official Safaricom and Airtel websites (no fibre: it rarely reaches rural homes, and we have no data on where it does):
-  - the device price
-  - which data it uses: normal phone bundles (already collected), or its own plans (e.g. unlimited monthly, priced by speed)
+- [ ] Collect prices for the other two options (no fibre):
+  - **Home 4G/5G router** (found 18 Dec, to confirm and save as a CSV): Safaricom router KES 2,999 (May 2025 announcement), plans from KES 2,999/month; Airtel 5G Smart Connect: device free + KES 1,000 connection fee, plans KES 1,999 (15 Mbps) and 2,999 (30 Mbps) per 30 days
+  - **MiFi device price**: still needed, from shops (neither network sells its own MiFi plans; a MiFi uses normal bundles)
+- [ ] Pick a name for the project (ideas: Bando Check, Bundle Wise, Data Smart KE), then rename the old notebook (e.g. `bundles-october-2026.ipynb`)
 - [ ] Optional: screenshot one menu on my mom's phone to see if her bundles match mine
 
 ## Stage 2: The new notebook, phase by phase (CRISP-DM)

@@ -42,6 +42,15 @@
 
 **Scope:** Safaricom and Airtel only, the two networks I have SIMs for and real experience with. Other networks go in the article as context.
 
+**Options compared:**
+
+| Option | What it is |
+|---|---|
+| Phone bundles | what most people buy now |
+| MiFi | a pocket-sized box with a battery and a SIM inside; uses the same phone bundles |
+| Home 4G/5G router | a plug-in box with a SIM inside (Safaricom 4G/5G router, Airtel 5G Smart Connect); uses the network's own home plans |
+| ~~Fibre~~ | not covered: a cable into the house, rarely available in rural areas |
+
 **Hunch to check:** most people in rural areas just default to Safaricom. Is that the best choice for them?
 
 **What the app gives back: a "bundle check-up"**
