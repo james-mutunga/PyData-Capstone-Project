@@ -1,47 +1,56 @@
-# Next steps (written 14 Dec 2026)
+# Next steps: the plan (updated 18 Dec 2026)
 
-## Where things stand
-- **Live app + `Data-bundles.ipynb`** = the project so far (October data, 16 bundles). They match each other and work. They'll be improved in place as the new analysis comes together.
-- **New direction** = in `project_template.md`: new problem statement (Q1), questions and example users (Q3), benefits (Q4), plus working notes and angles at the bottom.
-- **New data** = `Data/bundles/bundles_raw.csv`: 57 bundles (37 Safaricom, 20 Airtel) collected from USSD on 14 Dec 2026.
+**What to do, in order.** Ideas and research for the article live in [NOTES.md](NOTES.md). The problem, questions and app idea live in [project_template.md](project_template.md).
 
-## Decision (updated 17 Dec 2026)
-**One project, one repo, one app.** No separate version-2 folder.
-- Keep this repo and the live app; improve them in place.
-- At most, add a **new notebook** for the new analysis. The old notebook stays as a record of where I started.
-- Update the app, README and other files as the new analysis comes together.
+**The project:** Is Safaricom really the better option for people who rely on mobile data (mostly in rural Kenya, with no home internet), and how close does Airtel come on value?
 
-## Steps, one at a time
-1. Copy tonight's screenshots from my phone into `Data/bundles/screenshots/` (evidence for the data).
-2. Check two unclear bundles:
-   - Safaricom KES 50 = 400 MB + free YouTube: how long does it last?
-   - Airtel KES 50 = 500 MB + WhatsApp (in the 7-day menu): is it really 7 days?
-3. Collect router / MiFi plan prices from the Safaricom and Airtel websites (public prices).
-4. Fill in Q2 (tools) in `project_template.md`.
-5. Start the new notebook: load and clean `bundles_raw.csv` (add GB, KES per GB, validity in days), then take a first look.
-6. Then plan the "pick your situation" logic: duration + what you use data for → best bundle(s).
+**One project, one repo, one app.** The old notebook (`Data-bundles.ipynb`, October data) stays as a record of where I started. The new analysis goes in a new notebook; the app is rebuilt around it.
 
-## The project must meet the capstone brief (checked 17 Dec 2026)
+---
 
-**Already done:** not Kaggle, a real join (towers to counties), an engineered column (price per GB), charts + live Streamlit app, clear problem statement, bias section.
+## Stage 1: Finish the data
+- [ ] Copy the 14 Dec USSD screenshots from my phone into `Data/bundles/screenshots/` (evidence for `bundles_raw.csv`)
+- [ ] Check two unclear bundles (press 0 to go back, don't buy anything):
+  - Safaricom KES 50 = 400 MB + free YouTube: how long does it last?
+  - Airtel KES 50 = 500 MB + WhatsApp (in the 7-day menu): is it really 7 days?
+- [ ] Collect MiFi / router prices (device + monthly plans) from the Safaricom and Airtel websites
+- [ ] Optional: screenshot one menu on my mom's phone to see if her bundles match mine
 
-**Gaps to cover:**
-1. **uv project:** `pyproject.toml` + `uv.lock` committed (not just `requirements.txt`).
-2. **≥10,000 rows after joining:** the current joined tower data is about 5,856 rows.
-3. **Phase 1, Business Understanding:** one-sentence question, the decision it supports, and a **hypothesis written before the analysis**.
-4. **Phase 2, Data Understanding:** per source: shape, dtypes, missing values (`.info()`, `.describe()`), central tendency + spread, and at least one **distribution plot** described (skewed? normal?).
-5. **Phase 3, Data Preparation:** reason for every cleaning decision; join with **before/after row counts**; at least one engineered column.
-6. **Phase 4, Modeling:** one **probability or correlation** quantity, using columns from more than one source, tied to the question.
-7. **Phase 5, Evaluation:** **3 hypothesis tests** (2 core: z-test, t-test, ANOVA or chi-square; plus 1 A/B-style group comparison). For each: H0/H1, real statistic + p-value, reject or not at 0.05, what the p-value does **not** mean, and no causation claims on the A/B one.
-8. **Phase 6, Deployment:** clear, labelled charts for a non-technical viewer, in the live app.
-9. **Slides:** one slide per CRISP-DM phase.
-10. **Article:** published on **Medium or Substack**, for a general reader.
-11. **README:** the question + links to all four deliverables (repo, app, slides, article).
+## Stage 2: The new notebook, phase by phase (CRISP-DM)
+1. [ ] **Business understanding:** the main question, the decision it supports, and the hypothesis (already written in `project_template.md` Q3)
+2. [ ] **Data understanding:** for each source (bundles, MiFi prices, towers, counties): shape, column types, missing values (`.info()`, `.describe()`), averages and spread, and at least one distribution plot, described (skewed? normal?)
+3. [ ] **Data preparation:** clean the bundles (GB, KES per GB, validity in days), say why for every cleaning step, join towers to counties with **row counts before and after**, use all generations (2G–5G) so the joined data reaches **10,000+ rows**
+4. [ ] **Modelling:** one correlation or probability, using columns from more than one source (e.g. price vs coverage)
+5. [ ] **Evaluation:** 3 hypothesis tests (2 core tests + 1 A/B-style comparison), each with H0/H1, the statistic, the p-value, reject or not at 0.05, what the p-value does *not* mean, and no causation claims
+6. [ ] **Deployment:** clear, labelled charts a non-technical person can read, each with a line on why that chart type
 
-## Teacher feedback (to carry forward)
-- **Big theme:** practise data storytelling; keep doing real-world projects.
-- **Explain each chart:** say *why* that chart type was chosen (e.g. "a scatter plot shows the relationship between two variables").
-- **Pre-attentive attributes:** use colour or emphasis so the key result stands out.
-- **Filters:** keep the interactivity (praised), add filters where they help analysis.
-- **What worked:** a relatable problem statement, and charts tied clearly to it.
-- **Peer notes (Melody, Kai):** state clearly which factors are compared; consider more factors (coverage, speed, reliability, what users prioritise); give background on the networks (maybe Telkom); show the users the facts and let them pick.
+## Stage 3: Rebuild the app
+- [ ] The "bundle check-up" questionnaire (see `project_template.md` Q3)
+- [ ] The key charts from the notebook, with filters where they help
+- [ ] Say clearly that the data was collected on 14 Dec 2026, on my lines
+
+## Stage 4: Project hygiene
+- [ ] Set up the project with **uv** (`pyproject.toml` + `uv.lock`), replacing `requirements.txt`
+- [ ] Update the README: the question, findings, and links to all four deliverables
+
+## Stage 5: Share it
+- [ ] Slides: one per CRISP-DM phase
+- [ ] Article on Medium or Substack, for a general reader (material in `NOTES.md`)
+- [ ] Add the slides and article links to the README
+
+---
+
+## Already done
+- Real data, not Kaggle (USSD bundles, OpenCelliD towers, county map)
+- A real join (towers to counties) and engineered columns (price per GB, towers per 1,000 km²)
+- Live app: https://safaricom-vs-airtel.streamlit.app/ (old version)
+- Bias section ("I am pro-Airtel")
+- Problem statement, questions, hypothesis, bundle check-up idea and benefits (`project_template.md`, 18 Dec)
+- 57 bundles collected from USSD on 14 Dec 2026 (`Data/bundles/bundles_raw.csv`)
+
+## Teacher feedback to carry forward
+- Practise data storytelling; keep doing real-world projects.
+- Explain each chart: say *why* that chart type was chosen.
+- Use colour or emphasis so the key result stands out.
+- Keep the interactivity (it was praised), and add filters where they help.
+- Peer notes: say clearly which factors are compared, consider coverage, speed, reliability and what users prioritise, give background on the networks, and let users pick.
